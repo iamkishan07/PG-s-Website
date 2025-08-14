@@ -1,4 +1,3 @@
-:
 
 🏠 PG Accommodation Finder
 
