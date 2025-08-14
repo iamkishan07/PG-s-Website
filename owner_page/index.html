@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hostel Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Hostel Management System</h1>
+      <button class="Data_button"><a href="addlist.html" style="color:black; font-weight: 700; text-decoration: none;">Register Data</a></button>
+    </header>
+    
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="hostels">Hostels</button>
+      <button class="tab-btn" data-tab="students">Students</button>
+    </div>
+    
+    <div class="tab-content active" id="hostels-tab">
+      <div class="section">
+        <h2>Add New Hostel</h2>
+        <form id="hostel-form">
+          <div class="form-group">
+            <label for="hostel-name">Hostel Name</label>
+            <input type="text" id="hostel-name" required>
+          </div>
+          <div class="form-group">
+            <label for="hostel-location">Hostel Location</label>
+            <input type="text" id="hostel-location" required>
+          </div>
+          <div class="form-group">
+            <label for="hostel-rooms">Number of Rooms</label>
+            <input type="number" id="hostel-rooms" min="1" required>
+          </div>
+          <button type="submit" class="btn">Add Hostel</button>
+        </form>
+      </div>
+      
+      <div class="section">
+        <h2>Hostel List</h2>
+        <div class="table-container">
+          <table id="hostel-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Location</th>
+                <th>Rooms</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="hostel-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+    <div class="tab-content" id="students-tab">
+      <div class="section">
+        <h2>Register New Student</h2>
+        <form id="student-form">
+          <div class="form-group">
+            <label for="student-name">Student Name</label>
+            <input type="text" id="student-name" required>
+          </div>
+          <div class="form-group">
+            <label for="student-age">Age</label>
+            <input type="number" id="student-age" min="16" required>
+          </div>
+          <div class="form-group">
+            <label for="student-course">Course</label>
+            <input type="text" id="student-course" required>
+          </div>
+          <div class="form-group">
+            <label for="student-hostel">Hostel</label>
+            <select id="student-hostel" required>
+              <option value="">Select a hostel</option>
+            </select>
+          </div>
+          <button type="submit" class="btn">Register Student</button>
+        </form>
+      </div>
+      
+      <div class="section">
+        <h2>Student List</h2>
+        <div class="table-container">
+          <table id="student-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Course</th>
+                <th>Hostel</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="student-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Edit Hostel Modal -->
+    <div id="edit-hostel-modal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Edit Hostel</h2>
+        <form id="edit-hostel-form">
+          <input type="hidden" id="edit-hostel-id">
+          <div class="form-group">
+            <label for="edit-hostel-name">Hostel Name</label>
+            <input type="text" id="edit-hostel-name" required>
+          </div>
+          <div class="form-group">
+            <label for="edit-hostel-location">Hostel Location</label>
+            <input type="text" id="edit-hostel-location" required>
+          </div>
+          <div class="form-group">
+            <label for="edit-hostel-rooms">Number of Rooms</label>
+            <input type="number" id="edit-hostel-rooms" min="1" required>
+          </div>
+          <button type="submit" class="btn">Update Hostel</button>
+        </form>
+      </div>
+    </div>
+    
+    <!-- Edit Student Modal -->
+    <div id="edit-student-modal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Edit Student</h2>
+        <form id="edit-student-form">
+          <input type="hidden" id="edit-student-id">
+          <div class="form-group">
+            <label for="edit-student-name">Student Name</label>
+            <input type="text" id="edit-student-name" required>
+          </div>
+          <div class="form-group">
+            <label for="edit-student-age">Age</label>
+            <input type="number" id="edit-student-age" min="16" required>
+          </div>
+          <div class="form-group">
+            <label for="edit-student-course">Course</label>
+            <input type="text" id="edit-student-course" required>
+          </div>
+          <div class="form-group">
+            <label for="edit-student-hostel">Hostel</label>
+            <select id="edit-student-hostel" required>
+              <option value="">Select a hostel</option>
+            </select>
+          </div>
+          <button type="submit" class="btn">Update Student</button>
+        </form>
+      </div>
+    </div>
+    
+    <!-- Confirmation Modal -->
+    <div id="confirm-modal" class="modal">
+      <div class="modal-content">
+        <h2>Confirm Action</h2>
+        <p id="confirm-message"></p>
+        <div class="modal-actions">
+          <button id="confirm-yes" class="btn btn-danger">Yes</button>
+          <button id="confirm-no" class="btn">No</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student List</title>
+    <style>
+        .student-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .student-table th,
+        .student-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .student-table th {
+            background-color: #f4f4f4;
+            font-weight: bold;
+        }
+        .student-table tr:hover {
+            background-color: #f1f1f1;
+        }
+        #add-student-form {
+            margin-top: 20px;
+        }
+        #add-student-form input {
+            margin: 5px;
+            padding: 5px;
+        }
+        #add-student-form button {
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="hostels"></div>
+
+    <h2 style="background-color: #009698; padding: 10px; border: 1px solid black; border-radius: 5px; text-align: center;">Student List</h2>
+
+    <div id="student-container"></div>
+
+     <script>
+        let students = [];
+
+        async function fetchStudentData() {
+            try {
+                const response = await fetch('http://localhost:5000/api/pg-rooms');
+                students = await response.json();
+                if (response.ok) {
+                    renderStudentTable();
+                } else {
+                    console.error("Failed to fetch student data:", response.statusText);
+                }
+            } catch (error) {
+                console.error("Error fetching student data:", error);
+            }
+        }
+
+        function renderStudentTable() {
+            const studentContainer = document.getElementById('student-container');
+            studentContainer.innerHTML = '';
+
+            const table = document.createElement('table');
+            table.classList.add('student-table');
+
+            table.innerHTML = `
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Email</th>
+                        <th>Contact</th>
+                        <th>Room Type</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            `;
+
+            const tbody = table.querySelector('tbody');
+
+            students.forEach((student, index) => {
+                const row = document.createElement('tr');
+
+                row.innerHTML = `
+                    <td>${student.name}</td>
+                    <td>${student.age}</td>
+                    <td>${student.email}</td>
+                    <td>${student.contact}</td>
+                    <td>${student.roomtype}</td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            studentContainer.appendChild(table);
+        }
+
+        window.onload = () => {
+            fetchStudentData();
+        };
+    </script> 
+
+
+    <!-- <script>
+        let students = [];
+    
+        async function fetchStudentData() {
+            try {
+                const response = await fetch('http://localhost:5000/api/pg-rooms');
+                students = await response.json();
+                if (response.ok) {
+                    renderStudentTable();
+                } else {
+                    console.error("Failed to fetch student data:", response.statusText);
+                }
+            } catch (error) {
+                console.error("Error fetching student data:", error);
+            }
+        }
+    
+        function renderStudentTable() {
+            const studentContainer = document.getElementById('student-container');
+            studentContainer.innerHTML = '';
+    
+            const table = document.createElement('table');
+            table.classList.add('student-table');
+    
+            table.innerHTML = `
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Email</th>
+                        <th>Contact</th>
+                        <th>Room Type</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            `;
+    
+            const tbody = table.querySelector('tbody');
+    
+            students.forEach((student, index) => {
+                const row = document.createElement('tr');
+    
+                row.innerHTML = `
+                    <td>${student.name}</td>
+                    <td>${student.age}</td>
+                    <td>${student.email}</td>
+                    <td>${student.contact}</td>
+                    <td>${student.roomtype}</td>
+                    <td>
+                        <button onclick="removeStudent(${index})">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+    
+            studentContainer.appendChild(table);
+        }
+    
+        //delete function
+        function removeStudent(index) {
+    const studentId = students[index]._id; // assuming MongoDB provides _id
+    fetch(`http://localhost:5000/api/pg-rooms/${studentId}`, {
+        method: 'DELETE'
+    })
+    .then(response => {
+        if (response.ok) {
+            // Remove from frontend array and re-render
+            students.splice(index, 1);
+            renderStudentTable();
+        } else {
+            console.error("Failed to delete student from database");
+        }
+    })
+    .catch(error => {
+        console.error("Error deleting student:", error);
+    });
+}
+
+    
+        window.onload = () => {
+            fetchStudentData();
+        };
+    </script>
+     -->
+
+     <!-- <script>
+        let students = [];
+    
+        async function fetchStudentData() {
+            try {
+                const response = await fetch('http://localhost:5000/api/pg-rooms');
+                students = await response.json();
+                if (response.ok) {
+                    renderStudentTable();
+                } else {
+                    console.error("Failed to fetch student data:", response.statusText);
+                }
+            } catch (error) {
+                console.error("Error fetching student data:", error);
+            }
+        }
+    
+        function renderStudentTable() {
+            const studentContainer = document.getElementById('student-container');
+            studentContainer.innerHTML = '';
+    
+            const table = document.createElement('table');
+            table.classList.add('student-table');
+    
+            table.innerHTML = `
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Email</th>
+                        <th>Contact</th>
+                        <th>Room Type</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            `;
+    
+            const tbody = table.querySelector('tbody');
+    
+            students.forEach((student, index) => {
+                const row = document.createElement('tr');
+    
+                row.innerHTML = `
+                    <td>${student.name}</td>
+                    <td>${student.age}</td>
+                    <td>${student.email}</td>
+                    <td>${student.contact}</td>
+                    <td>${student.roomtype}</td>
+                    <td>
+                        <button onclick="removeStudent(${index})">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+    
+            studentContainer.appendChild(table);
+        }
+    
+        async function removeStudent(index) {
+            const studentId = students[index]._id; // Use MongoDB ObjectId
+    
+            try {
+                const response = await fetch(`http://localhost:5000/api/pg-rooms`, {
+                    method: 'DELETE'
+                });
+    
+                if (response.ok) {
+                    // Remove from array and update UI
+                    students.splice(index, 1);
+                    renderStudentTable();
+                } else {
+                    const err = await response.json();
+                    console.error("Failed to delete student:", err.message);
+                    alert("Failed to delete student from database.");
+                }
+            } catch (error) {
+                console.error("Error deleting student:", error);
+            }
+        }
+    
+        window.onload = () => {
+            fetchStudentData();
+        };
+    </script> -->
+    
+    </body>
+</html>

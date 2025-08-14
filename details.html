@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PG Room Details</title>
+    <link rel="stylesheet" href="details.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+    .background {
+    background: url('./images/hostel-1.PNG') no-repeat center center/cover;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 50px;
+    color: white;
+    font-size: 2em;
+    font-weight: bold;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+    position: relative;
+    margin: 0 auto;
+    }
+    </style>
+
+    
+</head>
+<body>
+  <header>
+    <h1>StudentNest</h1>
+    <nav>
+        <ul class="head">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Terms and Conditions</a></li>
+        </ul>
+        <button class="head">Get Started</button>
+        <button><a href="index.html" style="color: white;">Home</a></button>
+    </nav>
+</header>
+
+
+<div class="background">
+    <div class="info-box">
+        <h2>PG Hostel Details</h2>
+        <p>Welcome to our PG Hostel. We provide comfortable rooms, Wi-Fi, and 24/7 security.</p>
+        <p>Location: City Center</p>
+        <p>Contact: 123-456-7890</p>
+    </div>
+</div>
+
+
+<div class="room-options">
+    <div class="room-box">
+        <h3>Single person room</h3>
+    <img src="./rooms_img/img/single_bed.jpg" alt="1 Student Room">
+    
+    <h5>Price: 3500</h5>
+    <button><a href="./connectPG/addpg.html" style="color: white;">Book Now</a></button>
+    <!-- <div class="availability">
+        <button onclick="checkAvailability()">Check Availability</button>
+        <p id="availability-result"></p>
+    </div> -->
+    </div>
+    <div class="room-box">
+        <h3>Double person room</h3>
+        <img src="./rooms_img/img/double_bed.jpg" alt="2 Student Room">
+        
+        <h5>Price: 3000</h5>
+        <button><a href="./connectPG/addpg.html" style="color: white;">Book Now</a></button>
+        
+        <!-- <div class="availability">
+            <button onclick="checkAvailability()">Check Availability</button>
+            <p id="availability-result"></p>
+        </div> -->
+    </div>
+    <div class="room-box">
+        <h3>Triple person room</h3>
+        <img src="rooms_img/img/triple_bed.jpg" alt="3 Student Room">
+        
+        <h5>Price: 2500</h5>
+        <button><a href="./connectPG/addpg.html" style="color: white;">Book Now</a></button>
+        <!-- <div class="availability">
+            <button onclick="checkAvailability()">Check Availability</button>
+            <p id="availability-result"></p>
+        </div> -->
+    </div>
+</div>
+
+<script>
+    function toggleMenu() {
+        document.querySelector(".nav-links").classList.toggle("active");
+    }
+
+    // function checkAvailability() {
+        // const availableRooms = Math.floor(Math.random() * 10) + 1;
+        // document.getElementById("availability-result").innerText = Available Rooms: ${availableRooms};
+    // }
+</script>
+
+
+<!-- footer section  -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-logo">
+            <h2>PG Finder</h2>
+            <p>Helping students find the best PG accommodations near their colleges.</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">PG Listings</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-contact">
+            <h3>Contact Us</h3>
+            <p>Email: support@pgfinder.com</p>
+            <p>Phone: +91 98765 43210</p>
+        </div>
+
+        <div class="footer-social">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <a href="#"><img src="icons/facebook.png" alt="Facebook"></a>
+                <a href="#"><img src="icons/twitter.png" alt="Twitter"></a>
+                <a href="#"><img src="icons/instagram.png" alt="Instagram"></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        &copy; 2025 PG Finder | All rights reserved.
+    </div>
+</footer>
+<!-- footer section end  -->
+
+
+
+
+
+
+</body>
+</html>
+
+
+
+
+    

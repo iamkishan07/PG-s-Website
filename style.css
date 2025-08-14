@@ -1,0 +1,751 @@
+/* General styles */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #c0c0c0;
+    height: 100%;
+    width: 100%;
+}
+
+/* nav section start */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f8f8;
+    text-align: center;
+}
+
+/* Fixed Navbar */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(90deg, #008b8b, #00755e);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Navigation menu */
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+}
+
+nav ul li {
+    display: inline;
+    transition: color 0.3s ease-in-out;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: white;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Button styling */
+button {
+    background-color: #000036;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin-left: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease-in-out;
+}
+
+button:hover {
+    background-color: #003366 ;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    /* Stack header items vertically */
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* Hide the navigation menu */
+    nav ul {
+        display: none;
+    }
+
+    /* Show only the Get Started button */
+    .get-started {
+        display: block;
+    }
+}
+
+/* Add padding to the body to prevent content from hiding behind the navbar */
+body {
+    padding-top: 60px;
+}
+
+
+
+/* Navbar section end*/
+
+
+/* Finder Section  start Home*/
+.finder {
+    background-image: url('images/jec.jpeg'); /* Add your image path */
+    background-size: cover;
+    background-position: center;
+    height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    border-radius: 15px;
+    margin: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: 0.3s ease-in-out;
+}
+
+/* Overlay for Text Readability */
+.overlay {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 30px 50px;
+    border-radius: 15px;
+    text-align: center;
+    color: white;
+    max-width: 600px;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+.overlay h2 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.overlay p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+/* Attractive Button */
+.btn {
+    display: inline-block;
+    background-color: #ffcc00;
+    color: #333;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+    background-color: #ffdb4d;
+    transform: scale(1.05);
+}
+
+/* Smooth Hover Effect */
+.finder:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .finder {
+        height: 50vh;
+    }
+
+    .overlay h2 {
+        font-size: 2rem;
+    }
+
+    .overlay p {
+        font-size: 1rem;
+    }
+
+    .btn {
+        font-size: 1rem;
+        padding: 10px 20px;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* end of home  */
+
+
+
+/* Hostel Cards Section */
+.hostel-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    background-color: white;
+    padding: 20px;
+}
+
+.pg-container{
+    background-color: white;
+    padding-top: 15px;
+}
+
+.card {
+    width: 90%;
+    max-width: 400px;
+    height: auto;
+    background-color: #faf0e6;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.textBox {
+    text-align: center;
+    padding: 10px;
+}
+
+#amountBox {
+    width: 90%;
+    background-color: #8BC6EC;
+    border-radius: 10px;
+    /* display: flex; */
+    /* justify-content: space-between; */
+    align-items: center;
+    padding: 10px;
+}
+
+#details-button {
+    width: 90%;
+    background-color: rgb(22, 22, 79);
+    color: white;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#details-button:hover {
+    background-color: rgb(34, 34, 139);
+}
+
+.locationBox a {
+    text-decoration: none;
+    color: rgb(46, 43, 43);
+    font-weight: bold;
+    font-size: large;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1024px) {
+    .hostel-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+
+}
+
+@media screen and (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .menu {
+        flex-direction: column;
+        align-items: center;
+    }
+
+}
+
+
+.intro{
+    text-align: center;
+}
+
+/* About Section Styling  start*/
+.about {
+    /* background-color: #f8f9fa; */
+    background-color: #c0c0c0 ;
+    padding: 80px 20px;
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 30px;
+    max-width: 1200px;
+    margin: auto;
+    flex-wrap: wrap;
+}
+
+/* Text Content */
+.about-text {
+    flex: 1;
+    max-width: 500px;
+}
+
+.about-text h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.about-text p {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Button */
+.btn {
+    display: inline-block;
+    background-color: #006666;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #008b8b;
+}
+
+/* Image Styling */
+.about-image {
+    flex: 1;
+    max-width: 500px;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-text, .about-image {
+        max-width: 100%;
+    }
+
+    .about-text {
+        padding: 0 20px;
+    }
+}
+
+/* about section end  */
+
+/* FAQ section css  */
+/* FAQ Section Styling */
+.faq-section {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.faq-section h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #00755e;
+}
+
+/* FAQ Container */
+.faq-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* FAQ Items */
+.faq-item {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    overflow: hidden;
+    background: #f9f9f9;
+}
+
+/* Question Button */
+.faq-question {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: left;
+    background: #008b8b;
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s;
+}
+
+.faq-question:hover {
+    background: #00755e;
+}
+
+/* Plus and Minus Icon */
+.plus {
+    font-size: 24px;
+}
+
+/* Answer Section (Hidden by Default) */
+.faq-answer {
+    display: none;
+    padding: 15px;
+    background: white;
+    text-align: left;
+    color: #333;
+}
+
+/* When Active, Show Answer */
+.faq-answer.active {
+    display: block;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .faq-section {
+        width: 90%;
+    }
+}
+
+/* FAQ section end  */
+
+
+/* Review Section Styling  start*/
+.reviews {
+    text-align: center;
+    padding: 80px 20px;
+    background-color: #c0c0c0;
+}
+
+.reviews h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+/* Review Container */
+.review-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Individual Review Card */
+.review-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 300px;
+    transition: transform 0.3s;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+}
+
+/* User Image */
+.review-card img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+/* User Name */
+.review-card h3 {
+    font-size: 1.2rem;
+    color: #222;
+    margin-bottom: 5px;
+}
+
+/* Review Text */
+.review-card p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+/* Star Rating */
+.rating {
+    font-size: 1.3rem;
+    color: #FFD700;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .review-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* review section css end  */
+
+/* contact css start  */
+.contact-section {
+    background-color: black;
+    color: white;
+    padding: 80px 20px;
+}
+
+.contact-options {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.contact-box {
+    background: #222;
+    padding: 20px;
+    border-radius: 10px;
+    width: 250px;
+    text-align: center;
+    flex: 1;
+    min-width: 250px;
+}
+
+.contact-box .icon {
+    font-size: 30px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+a {
+    color: #00bcd4;
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .contact-options {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+
+/* contact css end  */
+
+
+/* Footer css start */
+/* Footer Styling */
+.footer {
+    background-color: #222;
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+    margin-top: 5px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: auto;
+    padding-bottom: 20px;
+    gap: 40px;
+}
+
+/* Footer Sections */
+.footer-logo {
+    max-width: 250px;
+    text-align: left;
+}
+
+.footer-logo h2 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #008b8b;
+}
+
+.footer-links,
+.footer-contact,
+.footer-social {
+    text-align: left;
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Footer Links */
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links ul li {
+    margin: 8px 0;
+}
+
+.footer-links ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.3s ease-in-out;
+}
+
+.footer-links ul li a:hover {
+    color: #008b8b;
+}
+
+/* Footer Contact */
+.footer-contact p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin: 5px 0;
+}
+
+/* Social Media Icons */
+.footer-social .social-icons {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.footer-social .social-icons a {
+    display: inline-block;
+    background-color: #444;
+    padding: 10px;
+    border-radius: 40%;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.footer-social .social-icons img {
+    width: 30px;
+    height: 30px;
+}
+
+.footer-social .social-icons a:hover {
+    transform: scale(1.1);
+    background-color: #23297a ;
+}
+
+/* Bottom Section */
+.footer-bottom {
+    margin-top: 30px;
+    border-top: 1px solid gray;
+    padding-top: 15px;
+    font-size: 1rem;
+    color: #bbb;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 900px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    .footer-logo,
+    .footer-links,
+    .footer-contact,
+    .footer-social {
+        text-align: center;
+    }
+
+    .footer-social .social-icons {
+        justify-content: center;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .footer {
+        padding: 30px 15px;
+    }
+
+    .footer-logo h2 {
+        font-size: 1.5rem;
+    }
+
+    .footer-links ul li a,
+    .footer-contact p {
+        font-size: 1rem;
+    }
+
+    .footer-bottom {
+        font-size: 0.9rem;
+    }
+}
+
+/* Footer css end */
+

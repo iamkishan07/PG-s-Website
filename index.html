@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find PG Nearby Jec Collage</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- <link rel="stylesheet" href="style2.css"> -->
+    <!-- <link rel="stylesheet" href="style.css"> -->
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f3f3;
+            padding: 50px;
+            text-align: center;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5); /* Black w/ opacity */
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+            position: relative;
+            text-align: left;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .modal-content button {
+            width: 100%;
+            padding: 10px;
+            background: #28a745;
+            border: none;
+            color: white;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .close {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+   <!-- Header section start  -->
+     <header>
+        <h1>StudentNest</h1>
+        <nav>
+            <ul>
+                <li><a href="#about-section">About Us</a></li>
+                <li><a href="#faq-section">FAQ</a></li>
+                <li><a href="#contact-section">Contact Us</a></li>
+                <li><a href="#review">Review</a></li>
+            </ul>
+            <button>Get Started</button>
+            <button id="get-started">Owner Login</button>
+
+            <div class="modal" id="loginModal">
+                <div class="modal-content">
+                    <span class="close" id="closeModal">&times;</span>
+                    <h3>Owner Login</h3>
+                    <form id="ownerLoginForm">
+                        <input type="text" id="username" placeholder="Username" required />
+                        <input type="password" id="password" placeholder="Password" required />
+                        <button type="submit">Login</button>
+                        <p id="errorMsg" style="color: red; margin-top: 10px;"></p> <!-- Error message here -->
+                    </form>
+                </div>
+            </div>
+        
+         <!-- for Login  -->
+             <script>
+                const getStartedBtn = document.getElementById("get-started");
+                const loginModal = document.getElementById("loginModal");
+                const closeModal = document.getElementById("closeModal");
+            
+                // Mock owner credentials
+                const validOwners = [
+                    { username: "lekh", password: "lekh@123" },
+                    { username: "kishan", password: "kishan@123" },
+                    { username: "pg", password: "pg@123" }
+                ];
+            
+                // Show modal when "Get Started" is clicked
+                getStartedBtn.addEventListener("click", () => {
+                    loginModal.style.display = "block";
+                    document.getElementById("errorMsg").textContent = ""; // clear error on open
+                });
+            
+                // Close modal
+                closeModal.addEventListener("click", () => {
+                    loginModal.style.display = "none";
+                });
+            
+                // Close modal on outside click
+                window.addEventListener("click", (e) => {
+                    if (e.target === loginModal) {
+                        loginModal.style.display = "none";
+                    }
+                });
+            
+                const form = document.getElementById("ownerLoginForm");
+                const errorMsg = document.getElementById("errorMsg");
+            
+                form.addEventListener("submit", (e) => {
+                    e.preventDefault();
+            
+                    const username = document.getElementById("username").value;
+                    const password = document.getElementById("password").value;
+            
+                    const isValidUser = validOwners.some(
+                        (user) => user.username === username && user.password === password
+                    );
+            
+                    if (isValidUser) {
+                        localStorage.setItem("ownerUsername", username);
+                        localStorage.setItem("ownerPassword", password); // For demo only
+                        window.location.href = "./owner_page/index.html";
+                    } else {
+                        errorMsg.textContent = "Invalid username or password. Please try again.";
+                    }
+                });
+            </script>
+
+
+        </nav>
+    </header>
+    <!-- Header section end  -->
+
+    <section class="finder">
+        <div class="overlay">
+            <h2>Find the Best PG Near JEC College</h2>
+            <p>Discover safe, affordable, and comfortable PGs near JEC College with verified listings and user reviews.</p>
+            <a href="#pg-listings" class="btn">Explore Now</a>
+        </div>
+    </section>
+    
+    <!-- cart  section start-->
+    <div class="pg-container">
+
+        <div class="intro">
+            <h2>Popular PG Hostel</h2>
+        </div>
+
+        <div class="hostel-container">
+
+            <!-- pg 1  -->
+    
+            <div class="hostel">
+                <div class="card">
+                    <img 
+                        src="./images/hostel-1.PNG"
+                    />
+                    
+                    <div class="textBox">
+                        <h2>
+                            TCP Boy Hostel
+                        </h2>
+            
+                        <p>
+                            PG offers a premium living experience with fully furnished rooms, high-speed Wi-Fi, 24/7 security, and hygienic food services. 
+                        </p>
+        
+                    </div>
+        
+                    <div id="amountBox">
+                        <div id="leftBox">
+        
+        
+                            <div id="textAmountBox">
+                                <p>Starting Amount</p>
+                                <p>1500/Month</p>
+                            </div>
+        
+                        </div>
+        
+                        
+                    </div>
+        
+                    <button  id="details-button">
+                        <a href="details.html" style="color: white;">Check Details</a>
+                    </button>
+        
+                    <div class="locationBox">
+                        <a href="#">Location</a>
+                    </div>
+                    
+                </div>
+        
+            </div>
+    
+             <!-- pg-2  -->
+             <div class="hostel">
+                <div class="card">
+                    <img 
+                        src="./images/hostel-2.jpg"
+                    />
+                    
+                    <div class="textBox">
+                        <h2>
+                            BlueHaven Boys Hostel
+                        </h2>
+            
+                        <p>
+                            BlueHaven is a trusted name among student hostels,with a disciplined and study-friendly environment.
+                        </p>
+        
+                    </div>
+        
+                    <div id="amountBox">
+                        <div id="leftBox">
+        
+        
+                            <div id="textAmountBox">
+                                <p> Starting Amount</p>
+                                <p>1500/Month</p>
+                            </div>
+        
+                        </div>
+        
+                
+                    </div>
+        
+                    <button class="details-button2" id="details-button">
+                        <a href="details2.html" style="color: white;">Check Details</a>
+                    </button>
+        
+                    <div class="locationBox">
+                        <a href="#">Location</a>
+                    </div>
+                    
+                </div>
+        
+            </div>
+    
+            <!-- pg-3  -->
+            <div class="hostel">
+                <div class="card">
+                    <img 
+                        src="./images/hostel-3.png"
+                    />
+                    
+                    <div class="textBox">
+                        <h2>
+                            SkyView Residency
+                        </h2>
+            
+                        <p>
+                            Perfect for working professionals, SkyView Residency provides upscale facilities with a focus on privacy and comfort
+                        </p>
+        
+                    </div>
+        
+                    <div id="amountBox">
+                        <div id="leftBox">
+        
+        
+                            <div id="textAmountBox">
+                                <p>Starting Amount</p>
+                                <p>1500/Month</p>
+                            </div>
+        
+                        </div>
+        
+                    </div>
+        
+                    <button class="details-button3" id="details-button">
+                        <a href="details3.html" style="color: white;">Check Details</a>
+                    </button>
+        
+                    <div class="locationBox">
+                        <a href="#">Location</a>
+                    </div>
+                    
+                </div>
+        
+            </div>
+    
+         </div>
+    
+     </div>
+        
+    </div>
+     <!-- cart section end  -->
+
+     <!-- About section start  -->
+     <section class="about" id="about-section">
+        <div class="about-container">
+            <div class="about-text">
+                <h2>About Us</h2>
+                <p>Welcome to <strong>PG Finder</strong>, your one-stop platform for finding the best PG accommodations near your college. We understand the struggles of finding a safe and comfortable place to stay, and that’s why we provide verified listings, reviews, and essential details to make your search easy.</p>
+                <p>With a user-friendly interface and advanced search filters, we ensure you get the best options tailored to your needs. Your comfort and convenience are our priority!</p>
+                <a href="#" class="btn">Learn More</a>
+            </div>
+            <div class="about-image">
+                <img src="images/About_img.jpg" alt="About PG Finder">
+            </div>
+        </div>
+    </section>
+    
+     <!-- About section end  -->
+
+     <!-- FAQ section start  -->
+     
+     <section class="faq-section" id="faq-section">
+         <h2>Frequently Asked Questions</h2>
+         <div class="faq-container">
+             <div class="faq-item">
+                 <button class="faq-question">What is this website about? <span class="plus">+</span></button>
+                 <div class="faq-answer">
+                     <p>This website helps students find nearby PG accommodations based on their college location.</p>
+                 </div>
+             </div>
+     
+             <div class="faq-item">
+                 <button class="faq-question">How do I contact a PG owner? <span class="plus">+</span></button>
+                 <div class="faq-answer">
+                     <p>You can contact PG owners directly through the contact details provided on each listing.</p>
+                 </div>
+             </div>
+     
+             <div class="faq-item">
+                 <button class="faq-question">Are there reviews available? <span class="plus">+</span></button>
+                 <div class="faq-answer">
+                     <p>Yes, students can leave and read reviews for each PG to help make better decisions.</p>
+                 </div>
+             </div>
+     
+             <div class="faq-item">
+                 <button class="faq-question">Is the service free to use? <span class="plus">+</span></button>
+                 <div class="faq-answer">
+                     <p>Yes, students can search and view PG listings for free. PG owners may have premium listing options.</p>
+                 </div>
+             </div>
+         </div>
+     </section>
+     
+     <script>
+         document.querySelectorAll('.faq-question').forEach(button => {
+             button.addEventListener('click', () => {
+                 const faqAnswer = button.nextElementSibling;
+                 const plusIcon = button.querySelector('.plus');
+     
+                 // Toggle active class
+                 faqAnswer.classList.toggle('active');
+     
+                 // Change plus/minus icon
+                 plusIcon.textContent = faqAnswer.classList.contains('active') ? '-' : '+';
+             });
+         });
+     </script>
+
+    <!-- <div class="app-containe">
+    <h1>PG Rooms</h1>
+    <div class="rooms-containe" id="rooms-containe">
+         PG rooms will be displayed here 
+    </div>
+    </div> -->
+
+<!-- <script src="script.js"></script> -->
+
+
+
+<!-- addd card  -->
+
+    <!-- <script>
+    // Fetch all PG rooms from the API and display them
+    async function fetchPGRooms() {
+        try {
+            const response = await fetch('http://localhost:5000/api/pg-rooms');  // Replace with your actual API endpoint
+            const rooms = await response.json();
+            console.log("rooms",rooms);
+            if (response.ok) {
+                const hostelContainer = document.getElementById('hostel-container');
+                hostelContainer.innerHTML = ''; // Clear any previous content
+
+                // Loop through the rooms and create the HTML structure
+                rooms.forEach(room => {
+                    const hostelDiv = document.createElement('div');
+                    hostelDiv.classList.add('hostel');
+                    hostelDiv.innerHTML = `
+                        <div class="card">
+                            <img src="${room.image}" alt="Hostel Image" />
+                            <div class="textBox">
+                                <h2>${room.name}</h2>
+                                <p>${room.description}</p>
+                            </div>
+                            <div id="amountBox">
+                                <div id="leftBox">
+                                    <div id="textAmountBox">
+                                        <p>Amount</p>
+                                        <p>${room.rent}RS/year</p>
+                                    </div>
+                                </div>
+                                <div class="rightBox">
+                                    <a href="#">Change</a>
+                                </div>
+                            </div>
+                            <button id="details-button">Check Details</button>
+                            <div class="locationBox">
+                                <a href="#">${room.location}</a>
+                            </div>
+                        </div>
+                    `;
+                    hostelContainer.appendChild(hostelDiv);
+                });
+            } else {
+                console.error("Failed to fetch PG rooms:", response.statusText);
+            }
+        } catch (error) {
+            console.error("Error fetching PG rooms:", error);
+        }
+    }
+
+    // Call the function to fetch PG rooms when the page loads
+    window.onload = fetchPGRooms;
+</script>  -->
+
+
+
+     <!-- FAQ section end  -->
+
+     <!-- Review section start  -->
+     <section class="reviews" id="review">
+        <h2>What Our Users Say</h2>
+        <div class="review-container">
+            <div class="review-card">
+                <img src="./images/profile-user.png" alt="User 1">
+                <h3>Rahul Sharma</h3>
+                <p>"I’ve stayed here for over a year now and it’s been a great experience. The environment is peaceful, which really helps with studying, and the biometric entry makes it feel super secure."</p>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+            </div>
+    
+            <div class="review-card">
+                <img src="./images/profile-user.png" alt="User 2">
+                <h3>Sneha Verma</h3>
+                <p>"this hostel is amazing! As a woman staying away from home, I feel very safe here. The vibe is really friendly, and the weekend game nights are a great way to meet people."</p>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+            </div>
+    
+            <div class="review-card">
+                <img src="./images/profile-user.png" alt="User 3">
+                <h3>Amit Singh</h3>
+                <p>"Hands down the best PG for working professionals. The Wi-Fi is fast, the rooms are comfortable, and I love the coworking setup. "</p>
+                <div class="rating">⭐⭐⭐⭐</div>
+            </div>
+        </div>
+    </section>
+    
+      <!-- Review section end  -->
+
+      <!-- contact section start  -->
+      <section class="contact-section" id="contact-section">
+        <h2>GET IN TOUCH</h2>
+        <h1>Contact StudentNest</h1>
+        <p>Reach out to us for any inquiries or assistance regarding your accommodation needs. We’re here to help!</p>
+        <div class="contact-options">
+            <div class="contact-box">
+                <span class="icon">✉️</span>
+                <h3>Email Us</h3>
+                <p>For any questions or support, email us at <a href="mailto:support@studentnest.com">support@studentnest.com</a>. We aim to respond within 24 hours.</p>
+            </div>
+            <div class="contact-box">
+                <span class="icon">📞</span>
+                <h3>Call Us</h3>
+                <p>Reach us at <strong>+1 (555) 123-4567</strong>. Our team is available from 9 AM to 5 PM PST.</p>
+            </div>
+            <div class="contact-box">
+                <span class="icon">📍</span>
+                <h3>Visit Us</h3>
+                <p>Our office is located at <strong>123 College Ave, Suite 100, Los Angeles, United States</strong>. Feel free to stop by during business hours!</p>
+            </div>
+        </div>
+    </section>
+       
+    </div>
+    
+      <!-- contact section end  -->
+
+     <!-- Footer  section start -->
+     <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <h2>PG Finder</h2>
+                <p>Helping students find the best PG accommodations near their colleges.</p>
+            </div>
+    
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">PG Listings</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+    
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: support@pgfinder.com</p>
+                <p>Phone: +91 98765 43210</p>
+            </div>
+    
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><img src="icons/facebook.png" alt="Facebook"></a>
+                    <a href="#"><img src="icons/twitter.png" alt="Twitter"></a>
+                    <a href="#"><img src="icons/instagram.png" alt="Instagram"></a>
+                </div>
+            </div>
+        </div>
+    
+        <div class="footer-bottom">
+            &copy; 2025 PG Finder | All rights reserved.
+        </div>
+    </footer>
+    
+         <!-- Footer  section end-->
+
+     <script src="script.js"></script>
+
+</body>
+</html>
